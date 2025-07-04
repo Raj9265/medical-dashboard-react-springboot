@@ -9,14 +9,13 @@ import {
   Eye,
   ChevronLeft,
   ChevronRight,
-  MoreHorizontal,
   ArrowLeft,
   Download,
   TestTube,
   Bell,
   FileImage,
-  CircleChevronLeft,
-  CircleChevronRight,
+  CircleChevronLeft,  
+  CircleChevronRight, 
   Landmark
 } from 'lucide-react';
 
@@ -37,7 +36,7 @@ const Dashboard = () => {
       date: '16/06/25',
       dateAdded: '15/06/25',
       status: 'In Review',
-      primaryConcern: 'Pancreatic head lesion causing biliary obstruction. Suspicion of pancreatic malignancy. Query for staging or consideration for Hot Whipple procedure.',
+      primaryConcern: 'Pancreatic head lesion causing biliary obstruction. Suspicion of pancreatic malignancy. Query for stenting or consideration for Hot Whipple procedure.',
       clinicalHistory: 'Patient evaluated for mild right upper quadrant pain and pale stools/dark urine. No previous history of malignancy, medical conditions, medications, or allergies. Imaging revealed a suspicious lesion in the pancreatic head with ductal compression. Mild cholecystitis and biliary obstruction noted. Pancreatic head compression noted. Appear to be extension by lesion causing pancreatic ductal obstruction.',
       presentingSymptoms: ['Dark urine', 'Pale stools', 'Mild right upper quadrant pain'],
       performanceStatus: '0-Fully Active',
@@ -79,7 +78,7 @@ const Dashboard = () => {
         {/* Pending Cases Section */}
         <div className="flex-1 flex flex-col">
           <div className="flex items-center justify-center mb-12">
-            <div className="bg-gray-100 rounded-xl p-8 text-center">
+            <div className="bg-white-100 rounded-xl p-8 text-center">
               <div className="w-20 h-20 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-4">
                 <FileText className="w-10 h-10 text-gray-600" />
               </div>
@@ -163,8 +162,8 @@ const Dashboard = () => {
                       onClick={() => handleViewCase(case_)}
                       className="inline-flex items-center px-3 py-1.5 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700"
                     >
-                      <Eye className="w-4 h-4 mr-1" />
                       View Case
+                      <Eye className="w-4 h-4 ml-1" />
                     </button>
                   </div>
                 </div>
@@ -174,7 +173,7 @@ const Dashboard = () => {
           
           <div className="px-6 py-4 border-t border-gray-200 bg-gray-50">
             <div className="flex items-center justify-between">
-              <div className="text-sm text-gray-700">
+            <div className="text-sm text-gray-700">
                 Showing 1-3 Cases
               </div>
               <div className="flex items-center gap-2">
@@ -210,21 +209,21 @@ const Dashboard = () => {
             </div>
           </div>
           <div className="flex items-center gap-4">
-            <div className="flex items-center gap-2 text-sm text-gray-500">
-              <Bell className="w-4 h-4" />
-              <span>Centre: Royal Free London</span>
-            </div>
             <button 
               onClick={handleBackToCaseList}
               className="inline-flex items-center px-3 py-1.5 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50"
             >
-              <List className="w-4 h-4 mr-1" />
               Return to Case List
+              <List className="w-4 h-4 ml-1" />
             </button>
             <button className="inline-flex items-center px-3 py-1.5 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">
-              <Landmark className="w-4 h-4 mr-1" />
               View Triage Results
+              <Landmark className="w-4 h-4 ml-1" />
             </button>
+            <div className="flex items-center gap-2 text-sm text-gray-500">
+              <Bell className="w-4 h-4" />
+              <span>Centre: Royal Free London</span>
+            </div>
           </div>
         </div>
       </div>
@@ -235,23 +234,23 @@ const Dashboard = () => {
             {/* Clinical Information */}
             <div className="p-6 border-r border-gray-200">
               <h2 className="text-lg font-semibold text-gray-900 mb-4">Clinical Information</h2>
-              <div className="text-sm text-gray-600 mb-6">This information has been extracted and summarised from referral report</div>
+              <div className="text-sm text-gray-400 mb-6">This information has been extracted and summarised from referral report</div>
               
               <div className="space-y-6">
                 <div>
                   <h3 className="font-medium text-gray-900 mb-2">Primary Concern</h3>
-                  <p className="text-sm text-gray-700">{selectedCase?.primaryConcern}</p>
+                  <p className=" bg-gray-100 text-sm text-gray-700">{selectedCase?.primaryConcern}</p>
                 </div>
                 
                 <div>
                   <h3 className="font-medium text-gray-900 mb-2">Clinical History</h3>
-                  <p className="text-sm text-gray-700">{selectedCase?.clinicalHistory}</p>
+                  <p className="bg-gray-100 text-sm text-gray-700 p-3 rounded">{selectedCase?.clinicalHistory}</p>
                 </div>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <h3 className="font-medium text-gray-900 mb-2">Presenting Symptoms</h3>
-                    <ul className="text-sm text-gray-700 space-y-1">
+                    <ul className="bg-gray-100 text-sm text-gray-700 space-y-1 p-3 rounded">
                       {selectedCase?.presentingSymptoms?.map((symptom, index) => (
                         <li key={index} className="flex items-center gap-2">
                           <span className="w-1.5 h-1.5 bg-gray-400 rounded-full"></span>
@@ -263,21 +262,21 @@ const Dashboard = () => {
                   
                   <div>
                     <h3 className="font-medium text-gray-900 mb-2">Performance Status</h3>
-                    <p className="text-sm text-gray-700">{selectedCase?.performanceStatus}</p>
+                    <p className="bg-gray-100 text-sm text-gray-700">{selectedCase?.performanceStatus}</p>
                   </div>
                 </div>
                 
                 <div className="pt-4 border-t border-gray-200">
                   <button className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">
-                    <TestTube className="w-4 h-4 mr-2" />
                     View Lab Results
+                    <TestTube className="w-4 h-4 ml-2" />
                   </button>
                 </div>
               </div>
             </div>
 
-            {/* Image Report */}
-            <div className="p-6">
+           {/* Image Report */}
+           <div className="p-6">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-lg font-semibold text-gray-900">Image Report</h2>
                 <div className="flex items-center gap-2">
@@ -287,47 +286,46 @@ const Dashboard = () => {
                   <button className="p-1 rounded hover:bg-gray-100">
                     <CircleChevronRight className="w-4 h-4 text-gray-600" />
                   </button>
-                  <button className="p-1 rounded hover:bg-gray-100">
-                    <MoreHorizontal className="w-4 h-4 text-gray-600" />
-                  </button>
+                 
                 </div>
               </div>
-              <div className="text-sm text-gray-600 mb-6">This information has been extracted and summarised from referral report</div>
+
+              <div className="text-sm text-gray-400 mb-6">This information has been extracted and summarised from referral report</div>
               
               <div className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <h3 className="font-medium text-gray-900 mb-2">Image Type</h3>
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                    <span className="inline-flex items-center px-2.5 py-0.5 text-xs font-medium bg-red-100 text-red-800 rounded-full">
                       {selectedCase?.imageType}
                     </span>
                   </div>
                   
                   <div>
                     <h3 className="font-medium text-gray-900 mb-2">Image Date</h3>
-                    <p className="text-sm text-gray-700">{selectedCase?.imageDate}</p>
+                    <span className="inline-flex items-center px-2.5 py-0.5 text-xs font-medium bg-red-100 text-red-800 rounded-full">{selectedCase?.imageDate}</span>
                   </div>
                 </div>
                 
                 <div>
                   <h3 className="font-medium text-gray-900 mb-2">AI Summary</h3>
-                  <p className="text-sm text-gray-700">{selectedCase?.aiSummary}</p>
+                  <p className="bg-gray-100 text-sm text-gray-700 p-3 rounded">{selectedCase?.aiSummary}</p>
                 </div>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-gray-200">
                   <div>
                     <h3 className="font-medium text-gray-900 mb-2">Original Referral Report</h3>
                     <button className="inline-flex items-center px-3 py-1.5 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">
-                      <FileText className="w-4 h-4 mr-1" />
                       See Full Report
+                      <FileText className="w-4 h-4 ml-1" />
                     </button>
                   </div>
                   
                   <div>
                     <h3 className="font-medium text-gray-900 mb-2">View Image Type</h3>
-                    <button className="inline-flex items-center px-3 py-1.5 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
-                      <FileImage className="w-4 h-4 mr-1" />
+                    <button className="bg-gray-200 inline-flex items-center px-3 py-1.5 border border-gray-300 text-sm font-medium rounded-md text-gray-500 ">
                       View Imaging
+                      <FileImage className="w-4 h-4 ml-1" />
                     </button>
                   </div>
                 </div>
@@ -389,6 +387,8 @@ const Dashboard = () => {
             })}
           </ul>
         </nav>
+
+
 
         {/* User Profile */}
         <div className="p-4 border-t border-teal-600">
