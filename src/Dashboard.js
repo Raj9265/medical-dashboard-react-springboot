@@ -14,8 +14,8 @@ import {
   TestTube,
   Bell,
   FileImage,
-  CircleChevronLeft,  
-  CircleChevronRight, 
+  ChevronLeftCircle,  
+  ChevronRightCircle, 
   Landmark
 } from 'lucide-react';
 
@@ -281,10 +281,10 @@ const Dashboard = () => {
                 <h2 className="text-lg font-semibold text-gray-900">Image Report</h2>
                 <div className="flex items-center gap-2">
                   <button className="p-1 rounded hover:bg-gray-100">
-                    <CircleChevronLeft className="w-4 h-4 text-gray-600" />
+                    <ChevronLeftCircle className="w-4 h-4 text-gray-600" />
                   </button>
                   <button className="p-1 rounded hover:bg-gray-100">
-                    <CircleChevronRight className="w-4 h-4 text-gray-600" />
+                    <ChevronRightCircle className="w-4 h-4 text-gray-600" />
                   </button>
                  
                 </div>
