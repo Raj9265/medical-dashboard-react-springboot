@@ -23,3 +23,76 @@ code {
 html, body, #root {
   height: 100%;
 }
+
+.bg-0B3D2E{
+  background-color: #0B3D2E;
+}
+
+.bg-145E46{
+  background-color: #145E46;
+}
+
+.bg-F4FDF6{
+background-color: #F4FDF6;
+}
+
+.cl-0B3D2E{
+  background-color: #0B3D2E;
+}
+
+.cl-145E46{
+  background-color: #145E46;
+}
+
+.cl-F4FDF6{
+background-color: #F4FDF6;
+}
+
+.cl-6B7280{
+color: #6B7280;
+font-size: 18px !important;
+    line-height: 24px !important;
+}
+
+.cl-111827{
+color: #111827;
+font-size: 32px !important;
+    line-height: 28px !important;
+}
+
+.icon-dashboard
+{
+    background-color: #374151 !important;
+    color: white;
+    padding: 5px;
+    border-radius: 50%;
+}
+
+.bg-FFC20E{
+  background-color: #FFC20E !important;
+}
+
+.bg-0059B2{
+  background-color: #0059B2 !important;
+}
+
+td, th {
+    border: 1px solid;
+}
+
+table td:not(:first-child), table th:not(:first-child){
+  text-align: center;
+}
+
+.max-h140{
+  max-height: 140px !important;
+  overflow-y: auto !important;
+}
+.max-h65{
+  max-height: 65px !important;
+  overflow-y: auto !important;
+}
+.max-h95{
+  max-height: 95px !important;
+  overflow-y: auto !important;
+}
