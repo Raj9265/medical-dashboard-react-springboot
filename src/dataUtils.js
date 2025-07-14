@@ -1,4 +1,4 @@
-// dataUtils.js - Utility functions for data transformation and formatting
+// dataUtils.js - Updated utility functions for data transformation and formatting
 
 // Format date from API to display format
 export const formatDate = (dateString) => {
@@ -99,11 +99,32 @@ export const transformLabResults = (labResults) => {
   };
 };
 
+// Transform image reports from API
+export const transformImageReports = (imageReports) => {
+  if (!imageReports || !Array.isArray(imageReports)) {
+    // Fallback to legacy format
+    return [{
+      image_type: 'Unknown/Not Stated',
+      image_date: 'N/A',
+      ai_summary: 'No AI summary available',
+      view_image_type: 'Unknown'
+    }];
+  }
+
+  return imageReports.map(report => ({
+    image_type: report.image_type || 'Unknown/Not Stated',
+    image_date: formatDate(report.image_date),
+    ai_summary: report.ai_summary || 'No AI summary available',
+    view_image_type: report.view_image_type || 'Unknown'
+  }));
+};
+
 // Transform API case data to match your current data structure
 export const transformCaseData = (apiCase) => {
   if (!apiCase) return null;
 
   const labResults = transformLabResults(apiCase.lab_results);
+  const imageReports = transformImageReports(apiCase.image_reports);
   
   return {
       id: apiCase.title || `Case ${apiCase.id}`,
@@ -116,12 +137,18 @@ export const transformCaseData = (apiCase) => {
           ? apiCase.presenting_symptoms.split(',').map(s => s.trim())
           : [],
       performanceStatus: apiCase.performance_status || '',
+      
+      // Legacy fields (for backward compatibility)
       imageType: apiCase.image_type || 'Unknown/Not Stated',
       imageDate: formatDate(apiCase.image_date),
+      aiSummary: apiCase.ai_summary || '',
+      viewImageType: apiCase.view_image_type || '',
+      
+      // New image reports array
+      imageReports: imageReports,
+      
       labResult: labResults.tests,
       labReportDate: labResults.date_of_report,
-      reportFile: "RF Patient Case 1_Redacted.pdf",
-      aiSummary: apiCase.ai_summary || '',
-      viewImageType: apiCase.view_image_type || ''
+      reportFile: "RF Patient Case 1_Redacted.pdf"
   };
 };

@@ -31,6 +31,8 @@ const Dashboard = () => {
   const [skip, setSkip] = useState(0);
   const limit = 100;
 
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
   // Fetch data using hooks
   const { stats, loading: statsLoading, error: statsError } = useDashboardStats();
   const { cases, total, loading: casesLoading, error: casesError } = useCases(skip, limit);
@@ -261,7 +263,7 @@ const Dashboard = () => {
         </div>
       );
     }
-
+  
     if (caseError || !caseData) {
       return (
         <div className="flex-1" style={{backgroundColor:"#E5E7EB"}}>
@@ -282,9 +284,28 @@ const Dashboard = () => {
         </div>
       );
     }
-
+  
     const transformedCase = transformCaseData(caseData);
-
+    const imageReports = transformedCase.imageReports || [];
+    const currentReport = imageReports[currentImageIndex] || {
+      image_type: 'Unknown/Not Stated',
+      image_date: 'N/A',
+      ai_summary: 'No AI summary available',
+      view_image_type: 'Unknown'
+    };
+  
+    const setPScreen = () => {
+      if (currentImageIndex > 0) {
+        setCurrentImageIndex(currentImageIndex - 1);
+      }
+    };
+  
+    const setNScreen = () => {
+      if (currentImageIndex < imageReports.length - 1) {
+        setCurrentImageIndex(currentImageIndex + 1);
+      }
+    };
+  
     return (
       <div className="flex-1" style={{backgroundColor:"#E5E7EB"}}>
         {renderHeader()}
@@ -315,7 +336,7 @@ const Dashboard = () => {
               </div>
             </div>
           </div>
-
+  
           <div className="px-14 py-1">
             <div className="rounded-lg border border-gray-200 overflow-hidden">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
@@ -364,16 +385,31 @@ const Dashboard = () => {
                     </div>
                   </div>
                 </div>
-
+  
+                {/* Updated Image Report Section */}
                 <div className="p-3 border-r rounded-lg cl-F4FDF6 border-gray-200">
                   <div className="flex items-center justify-between mb-1">
-                    <h2 className="text-lg font-semibold text-gray-900 mb-1">Image Report</h2>
+                    <h2 className="text-lg font-semibold text-gray-900 mb-1">
+                      Image Report {imageReports.length > 1 && `(${currentImageIndex + 1}/${imageReports.length})`}
+                    </h2>
                     <div className="flex items-center gap-2">
-                      <button className="p-1 rounded hover:bg-gray-100">
-                        <ChevronLeftCircle className="w-4 h-4 text-gray-600" onClick={() => setPScreen()} />
+                      <button 
+                        className={`p-1 rounded hover:bg-gray-100 ${
+                          currentImageIndex === 0 ? 'opacity-50 cursor-not-allowed' : ''
+                        }`}
+                        onClick={setPScreen}
+                        disabled={currentImageIndex === 0}
+                      >
+                        <ChevronLeftCircle className="w-4 h-4 text-gray-600" />
                       </button>
-                      <button className="p-1 rounded hover:bg-gray-100">
-                        <ChevronRightCircle className="w-4 h-4 text-gray-600" onClick={() => setNScreen()} />
+                      <button 
+                        className={`p-1 rounded hover:bg-gray-100 ${
+                          currentImageIndex === imageReports.length - 1 ? 'opacity-50 cursor-not-allowed' : ''
+                        }`}
+                        onClick={setNScreen}
+                        disabled={currentImageIndex === imageReports.length - 1}
+                      >
+                        <ChevronRightCircle className="w-4 h-4 text-gray-600" />
                       </button>
                     </div>
                   </div>
@@ -385,23 +421,27 @@ const Dashboard = () => {
                       <div>
                         <h3 className="font-medium text-gray-900 mb-2">Image Type</h3>
                         <span className={`inline-flex items-center px-2.5 py-0.5 text-sm bg-gray-100 font-medium p-3 rounded ${
-                          transformedCase.imageType.includes('Unknown') ? 'text-red-800' : 'text-gray-700'
+                          currentReport.image_type.includes('Unknown') ? 'text-red-800' : 'text-gray-700'
                         }`}>
-                          {transformedCase.imageType}
+                          {currentReport.image_type}
                         </span>
                       </div>
                       
                       <div>
                         <h3 className="font-medium text-gray-900 mb-2">Image Date</h3>
-                        <span className={`inline-flex items-center px-2.5 py-0.5text-sm bg-gray-100 font-medium rounded ${
-                          transformedCase.imageDate.includes('N/A') ? 'text-red-800' : 'text-gray-700'
-                        }`}>{transformedCase.imageDate}</span>
+                        <span className={`inline-flex items-center px-2.5 py-0.5 text-sm bg-gray-100 font-medium rounded ${
+                          currentReport.image_date.includes('N/A') ? 'text-red-800' : 'text-gray-700'
+                        }`}>
+                          {currentReport.image_date}
+                        </span>
                       </div>
                     </div>
                     
                     <div>
                       <h3 className="font-medium text-gray-900 mb-2">AI Summary</h3>
-                      <p className="bg-gray-100 text-sm text-gray-700 p-3 rounded max-h140">{transformedCase.aiSummary}</p>
+                      <p className="bg-gray-100 text-sm text-gray-700 p-3 rounded max-h-40 overflow-y-auto">
+                        {currentReport.ai_summary}
+                      </p>
                     </div>
                     
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-gray-200">
