@@ -84,15 +84,21 @@ table td:not(:first-child), table th:not(:first-child){
   text-align: center;
 }
 
-.max-h140{
+.imax-h140{
   max-height: 140px !important;
   overflow-y: auto !important;
 }
-.max-h65{
+.imax-h65{
   max-height: 65px !important;
   overflow-y: auto !important;
 }
-.max-h95{
+.imax-h95{
   max-height: 95px !important;
   overflow-y: auto !important;
+}
+
+.center-content-overflow{
+  height: calc(-64px + 100vh);
+  overflow: auto;
+  padding-bottom: 64px;
 }
