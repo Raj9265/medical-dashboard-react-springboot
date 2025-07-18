@@ -84,8 +84,8 @@ table td:not(:first-child), table th:not(:first-child){
   text-align: center;
 }
 
-.imax-h140{
-  max-height: 100px !important;
+.max-h140{
+  max-height: 140px !important;
   overflow-y: auto !important;
 }
 .imax-h65{
@@ -96,22 +96,3 @@ table td:not(:first-child), table th:not(:first-child){
   max-height: 95px !important;
   overflow-y: auto !important;
 }
-
-.modal-margin{
-  margin-left: 250px !important;
-}
-
-.ispan-dot{
-    width: 5px;
-    height: 5px;
-    margin-top: 8.5px;
-    background: black;
-    border-radius: 50%;
-}
-
-.center-content-overflow{
-height: calc(-64px + 100vh);
-    overflow: auto;
-    padding-bottom: 64px;
-}
-

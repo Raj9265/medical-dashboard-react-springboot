@@ -268,7 +268,7 @@ const Dashboard = () => {
       return (
         <div className="flex-1" style={{backgroundColor:"#E5E7EB"}}>
           {renderHeader()}
-          <div className="p-8">
+          <div className="p-8 center-content-overflow">
             <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
               <strong className="font-bold">Error! </strong>
               <span className="block sm:inline">{handleApiError(caseError || new Error('Case not found'))}</span>
@@ -309,7 +309,7 @@ const Dashboard = () => {
     return (
       <div className="flex-1" style={{backgroundColor:"#E5E7EB"}}>
         {renderHeader()}
-        <div style={{ overflow:"auto"}}>
+        <div className='center-content-overflow'>
           <div className="border-b border-gray-200 px-14 py-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-4">
@@ -562,7 +562,7 @@ const Dashboard = () => {
       return (
         <div className="flex-1" style={{backgroundColor:"#E5E7EB"}}>
           {renderHeader()}
-          <div className="p-8">
+          <div className="center-content-overflow">
             <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
               <strong className="font-bold">Error! </strong>
               <span className="block sm:inline">{handleApiError(triageError || new Error('Triage data not found'))}</span>
